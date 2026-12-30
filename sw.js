@@ -1,4 +1,4 @@
-const C='repertorio-1',F=['./','index.html','jspdf.umd.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='repertorio-2',F=['./','index.html','jspdf.umd.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('repertorio-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // abre do aparelho na hora e atualiza por trás quando há internet
